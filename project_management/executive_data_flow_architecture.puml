@@ -1,0 +1,178 @@
+@startuml Executive_Data_Flow_Architecture
+skinparam backgroundColor white
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam ArrowColor #4285F4
+skinparam ArrowThickness 3
+skinparam DefaultFontSize 14
+skinparam PackageTitleFontSize 16
+skinparam nodesep 70
+skinparam ranksep 60
+left to right direction
+
+title Enterprise Data Platform - Data Flow Architecture\nFor: Executives, Business Stakeholders, General Audience
+
+' ============================================================
+' DATA SOURCES
+' ============================================================
+
+package "Data Sources" #E8F5E9 {
+  rectangle "SaaS Applications\nSalesforce, Workday, etc." as saas #34A853
+  rectangle "Databases\nCustomer, Sales, Finance" as databases #34A853
+  rectangle "Documents\nPDFs, Contracts, Transcripts" as documents #34A853
+}
+
+' ============================================================
+' INGESTION LAYER
+' ============================================================
+
+package "Data Ingestion" #E3F2FD {
+  rectangle "Workato\nAPI Integration\nAutomated Sync" as workato #4285F4
+  rectangle "Datastream\nReal-time CDC\nDatabase Changes" as datastream #4285F4
+  rectangle "Document AI\nOCR & Extraction\nAI-Powered" as docai #4285F4
+}
+
+' ============================================================
+' EVENT BUS
+' ============================================================
+
+rectangle "Pub/Sub\nEvent Bus\nReal-time Streaming" as pubsub #FBBC04
+
+' ============================================================
+' STAGING (TEMPORARY)
+' ============================================================
+
+rectangle "Cloud Storage\nStaging Area\n(7-day retention)\nTemporary landing zone" as staging #FFF3E0
+
+' ============================================================
+' PROCESSING
+' ============================================================
+
+package "Data Processing" #F3E5F5 {
+  rectangle "Dataflow\nReal-time Processing\nData Validation\nPII Masking" as dataflow #9C27B0
+
+  rectangle "Cloud Composer\nWorkflow Orchestration\nScheduled Jobs" as composer #9C27B0
+
+  rectangle "Dataproc\nBatch Processing\nBackfills & Gaps" as dataproc #9C27B0
+}
+
+' ============================================================
+' DATA WAREHOUSE (MEDALLION)
+' ============================================================
+
+package "Data Warehouse (BigQuery)" #FFF9C4 {
+
+  rectangle "Bronze Layer\nRaw Data Landing\n90-day retention\nAll source data" as bronze #FFEB3B
+
+  rectangle "Silver Layer\nCleansed & Conformed\n2-year retention\nPII Masked" as silver #FFC107
+
+  rectangle "Gold Layer\nBusiness-Ready\nAggregated Analytics\nNo PII" as gold #FF9800
+
+  rectangle "dbt\nData Transformations\nQuality Checks\nBusiness Logic" as dbt #FF6F00
+}
+
+' ============================================================
+' GOVERNANCE
+' ============================================================
+
+package "Data Governance" #E8F5E9 {
+  rectangle "Dataplex\nData Catalog\nLineage Tracking\nPolicy Enforcement" as dataplex #34A853
+
+  rectangle "Cloud DLP\nPII Detection\nData Classification\nAutomated Masking" as dlp #34A853
+
+  rectangle "GDPR Controls\nData Access Requests\nData Deletion\nCompliance" as gdpr #34A853
+}
+
+' ============================================================
+' CONSUMPTION
+' ============================================================
+
+package "Analytics & AI" #E1BEE7 {
+  rectangle "Looker\nBusiness Intelligence\nDashboards & Reports\nSelf-Service Analytics" as looker #9C27B0
+
+  rectangle "Vertex AI\nMachine Learning\nPredictive Models\nGenAI Applications" as vertex #9C27B0
+
+  rectangle "Data Scientists\n& Analysts\nExploration & Analysis" as users #9C27B0
+}
+
+' ============================================================
+' DATA FLOWS
+' ============================================================
+
+' Sources to Ingestion
+saas --> workato : "Pull data\ndaily/hourly"
+databases --> datastream : "Stream changes\nreal-time (CDC)"
+documents --> docai : "Extract text\n& structure"
+
+' Ingestion to Staging/Event Bus
+workato --> staging : "1. Raw files\n(JSON, CSV)"
+docai --> staging : "1. Structured\nJSON"
+datastream --> pubsub : "1. Change\nevents"
+
+' Staging/Pub/Sub to Processing
+staging --> dataflow : "2. Batch read\nvalidate"
+pubsub --> dataflow : "2. Stream\nconsume"
+
+' Orchestration
+composer ..> dataflow : "Trigger &\nmonitor"
+composer ..> dataproc : "Schedule\nbackfills"
+composer ..> dbt : "Run daily\ntransforms"
+
+' Processing to Bronze
+dataflow --> bronze : "3. Load raw data\n(Storage Write API)"
+dataproc ..> bronze : "Backfill\nmissing data"
+
+' Quarantine (error handling)
+dataflow ..> staging : "Quarantine errors\n(schema issues)"
+staging ..> dataproc : "Replay after\nschema fix"
+
+' Medallion transformations
+bronze --> dbt : "4. Read raw"
+dbt --> silver : "5. Cleanse,\nmask PII"
+silver --> dbt : "Incremental\nloads"
+dbt --> gold : "6. Aggregate,\nanonymize"
+
+' Governance integration
+dlp ..> staging : "Scan for PII\non upload"
+dlp ..> bronze : "Daily scans\ntag columns"
+dataplex ..> bronze : "Catalog &\nlineage"
+dataplex ..> silver : "Catalog &\nlineage"
+dataplex ..> gold : "Catalog &\nlineage"
+
+gdpr ..> gold : "Data access\nrequests (DSAR)"
+gdpr ..> bronze : "Data deletion\n(compliance)"
+gdpr ..> silver : "Data deletion\n(compliance)"
+
+' Consumption
+gold --> looker : "7. BI dashboards\nbusiness reports"
+silver ..> vertex : "8. ML features\ntraining"
+gold ..> vertex : "8. ML training\ndata"
+gold --> users : "7. SQL queries\nanalysis"
+
+legend bottom
+  **Data Flow Journey:**
+  1️⃣ **Ingest:** Data pulled from sources via Workato, Datastream, Document AI
+  2️⃣ **Stage:** Temporary landing in Cloud Storage (7 days) or Pub/Sub (real-time)
+  3️⃣ **Load:** Dataflow loads validated data into Bronze layer
+  4️⃣ **Transform (Bronze → Silver):** dbt cleanses data, masks PII, conforms schemas
+  5️⃣ **Aggregate (Silver → Gold):** dbt creates business-ready datasets, removes PII
+  6️⃣ **Consume:** Business users access via Looker, data scientists via SQL/Vertex AI
+  7️⃣ **Govern:** Dataplex tracks lineage, DLP protects PII, GDPR ensures compliance
+
+  **Key Benefits:**
+  ✓ Real-time + Batch: Supports both streaming (CDC) and batch (API/files)
+  ✓ Data Quality: Automated validation, PII masking, quarantine for errors
+  ✓ Compliance: GDPR-ready with data deletion, access controls, audit trails
+  ✓ Self-Service: Business users access curated Gold layer via Looker
+  ✓ Scalable: Serverless architecture auto-scales with data volume
+  ✓ Secure: PII automatically detected and masked before reaching analysts
+
+  **Data Retention:**
+  • Staging: 7 days (temporary)
+  • Bronze: 90 days (operational)
+  • Silver: 2 years (analytics)
+  • Gold: Indefinite (no PII, aggregated)
+endlegend
+
+@enduml

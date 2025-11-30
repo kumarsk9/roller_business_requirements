@@ -1,0 +1,386 @@
+
+================================================================================
+DEEP MQL CALCULATION ANALYSIS - ROLLER CY25 ACQUISITION MODEL
+================================================================================
+
+================================================================================
+ANALYZING HLOOKUP PATTERN
+================================================================================
+
+Sample HLOOKUP formula from C13:
+  Formula: =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+  Value: 34
+
+HLOOKUP Components:
+  lookup_value: C$1 (references header row for column identification)
+  table_array: $X:$BL (the source data range)
+  row_index_num: ROW() (uses current row number)
+  range_lookup: FALSE (exact match)
+
+Lookup Value (C1):
+  Formula: =CONCATENATE(C5,C6)
+  Value: 45931ACT
+
+================================================================================
+ANALYZING SUMIF PATTERN FOR YTD
+================================================================================
+
+Sample SUMIF formula from J13 (APAC YTD ACT):
+  Formula: =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL13:$AW13)
+  Value: 456
+
+SUMIF Components:
+  range: $AL$6:$AW$6 (date headers)
+  criteria: "<="&$C$3 (less than or equal to current month)
+  sum_range: $AL13:$AW13 (actual values for this row)
+
+Current Month Reference (C3):
+  Value: 2025-10-01 00:00:00
+
+Date Headers in SUMIF range:
+  AL6: 2025-01-01 00:00:00
+  AM6: 2025-02-01 00:00:00
+  AN6: 2025-03-01 00:00:00
+  AO6: 2025-04-01 00:00:00
+  AP6: 2025-05-01 00:00:00
+  AQ6: 2025-06-01 00:00:00
+  AR6: 2025-07-01 00:00:00
+  AS6: 2025-08-01 00:00:00
+  AT6: 2025-09-01 00:00:00
+  AU6: 2025-10-01 00:00:00
+
+================================================================================
+EXTRACTING SOURCE DATA STRUCTURE (Columns X-BL)
+================================================================================
+
+Found 41 columns in source data range
+First 10 headers:
+  X: 2025-01-01 00:00:00 (Formula: 2025-01-01 00:00:00)
+  Y: 2025-02-01 00:00:00 (Formula: 2025-02-01 00:00:00)
+  Z: 2025-03-01 00:00:00 (Formula: 2025-03-01 00:00:00)
+  AA: 2025-04-01 00:00:00 (Formula: 2025-04-01 00:00:00)
+  AB: 2025-05-01 00:00:00 (Formula: 2025-05-01 00:00:00)
+  AC: 2025-06-01 00:00:00 (Formula: 2025-06-01 00:00:00)
+  AD: 2025-07-01 00:00:00 (Formula: 2025-07-01 00:00:00)
+  AE: 2025-08-01 00:00:00 (Formula: 2025-08-01 00:00:00)
+  AF: 2025-09-01 00:00:00 (Formula: 2025-09-01 00:00:00)
+  AG: 2025-10-01 00:00:00 (Formula: 2025-10-01 00:00:00)
+
+================================================================================
+EXTRACTING COMPLETE MONTHLY DATA
+================================================================================
+
+Monthly Data Columns (X-BL):
+Row 6 contains the date headers
+Row 1 contains ACT/PLAN indicators
+
+First 15 columns:
+X: Type=45658PLAN, Date=2025-01-01 00:00:00
+Y: Type=45689PLAN, Date=2025-02-01 00:00:00
+Z: Type=45717PLAN, Date=2025-03-01 00:00:00
+AA: Type=45748PLAN, Date=2025-04-01 00:00:00
+AB: Type=45778PLAN, Date=2025-05-01 00:00:00
+AC: Type=45809PLAN, Date=2025-06-01 00:00:00
+AD: Type=45839PLAN, Date=2025-07-01 00:00:00
+AE: Type=45870PLAN, Date=2025-08-01 00:00:00
+AF: Type=45901PLAN, Date=2025-09-01 00:00:00
+AG: Type=45931PLAN, Date=2025-10-01 00:00:00
+AH: Type=45962PLAN, Date=2025-11-01 00:00:00
+AI: Type=45992PLAN, Date=2025-12-01 00:00:00
+AJ: Type=None, Date=CY25
+AK: Type=None, Date=None
+AL: Type=45658ACT, Date=2025-01-01 00:00:00
+
+================================================================================
+COMPLETE MQL CALCULATION LOGIC ANALYSIS
+================================================================================
+
+================================================================================
+ROW 13: APAC Region
+================================================================================
+
+📊 CURRENT MONTH:
+  ACT (C13):  =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+    → Value: 34
+  PLAN (D13): =HLOOKUP(D$1,$X:$BL,ROW(),FALSE)
+    → Value: 55
+
+📈 YEAR-TO-DATE:
+  ACT (J13):  =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL13:$AW13)
+    → Value: 456
+  PLAN (K13): =SUMIF($X$6:$AI$6,"<="&$C$3,$X13:$AI13)
+    → Value: 637
+
+📅 ROLLING 3-MONTH:
+  M-2 (Q13): =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    → Value: 55
+  M-1 (R13): =HLOOKUP(R$1,$X:$BL,ROW(),FALSE)
+    → Value: 47
+  M0  (S13): =HLOOKUP(S$1,$X:$BL,ROW(),FALSE)
+    → Value: 34
+
+================================================================================
+ROW 14: EMEA Region
+================================================================================
+
+📊 CURRENT MONTH:
+  ACT (C14):  =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+    → Value: 82
+  PLAN (D14): =HLOOKUP(D$1,$X:$BL,ROW(),FALSE)
+    → Value: 150
+
+📈 YEAR-TO-DATE:
+  ACT (J14):  =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL14:$AW14)
+    → Value: 972
+  PLAN (K14): =SUMIF($X$6:$AI$6,"<="&$C$3,$X14:$AI14)
+    → Value: 1459
+
+📅 ROLLING 3-MONTH:
+  M-2 (Q14): =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    → Value: 74
+  M-1 (R14): =HLOOKUP(R$1,$X:$BL,ROW(),FALSE)
+    → Value: 186
+  M0  (S14): =HLOOKUP(S$1,$X:$BL,ROW(),FALSE)
+    → Value: 82
+
+================================================================================
+ROW 15: USA Region
+================================================================================
+
+📊 CURRENT MONTH:
+  ACT (C15):  =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+    → Value: 158
+  PLAN (D15): =HLOOKUP(D$1,$X:$BL,ROW(),FALSE)
+    → Value: 328
+
+📈 YEAR-TO-DATE:
+  ACT (J15):  =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL15:$AW15)
+    → Value: 1940
+  PLAN (K15): =SUMIF($X$6:$AI$6,"<="&$C$3,$X15:$AI15)
+    → Value: 2988
+
+📅 ROLLING 3-MONTH:
+  M-2 (Q15): =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    → Value: 195
+  M-1 (R15): =HLOOKUP(R$1,$X:$BL,ROW(),FALSE)
+    → Value: 183
+  M0  (S15): =HLOOKUP(S$1,$X:$BL,ROW(),FALSE)
+    → Value: 158
+
+================================================================================
+ROW 16: Total MQLs - Group (Sum of regions)
+================================================================================
+
+📊 CURRENT MONTH:
+  ACT (C16):  =SUM(C13:C15)
+    → Value: 274
+  PLAN (D16): =SUM(D13:D15)
+    → Value: 533
+
+📈 YEAR-TO-DATE:
+  ACT (J16):  =SUM(J13:J15)
+    → Value: 3368
+  PLAN (K16): =SUM(K13:K15)
+    → Value: 5084
+
+📅 ROLLING 3-MONTH:
+  M-2 (Q16): =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    → Value: 324
+  M-1 (R16): =HLOOKUP(R$1,$X:$BL,ROW(),FALSE)
+    → Value: 416
+  M0  (S16): =HLOOKUP(S$1,$X:$BL,ROW(),FALSE)
+    → Value: 274
+
+================================================================================
+ROW 19: Paid Search Source
+================================================================================
+
+📊 CURRENT MONTH:
+  ACT (C19):  =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+    → Value: 72
+  PLAN (D19): =HLOOKUP(D$1,$X:$BL,ROW(),FALSE)
+    → Value: 180
+
+📈 YEAR-TO-DATE:
+  ACT (J19):  =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL19:$AW19)
+    → Value: 1161
+  PLAN (K19): =SUMIF($X$6:$AI$6,"<="&$C$3,$X19:$AI19)
+    → Value: 1370
+
+📅 ROLLING 3-MONTH:
+  M-2 (Q19): =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    → Value: 131
+  M-1 (R19): =HLOOKUP(R$1,$X:$BL,ROW(),FALSE)
+    → Value: 111
+  M0  (S19): =HLOOKUP(S$1,$X:$BL,ROW(),FALSE)
+    → Value: 72
+
+================================================================================
+ROW 20: Direct Source
+================================================================================
+
+📊 CURRENT MONTH:
+  ACT (C20):  =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+    → Value: 114
+  PLAN (D20): =HLOOKUP(D$1,$X:$BL,ROW(),FALSE)
+    → Value: 169
+
+📈 YEAR-TO-DATE:
+  ACT (J20):  =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL20:$AW20)
+    → Value: 1086
+  PLAN (K20): =SUMIF($X$6:$AI$6,"<="&$C$3,$X20:$AI20)
+    → Value: 1579
+
+📅 ROLLING 3-MONTH:
+  M-2 (Q20): =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    → Value: 104
+  M-1 (R20): =HLOOKUP(R$1,$X:$BL,ROW(),FALSE)
+    → Value: 99
+  M0  (S20): =HLOOKUP(S$1,$X:$BL,ROW(),FALSE)
+    → Value: 114
+
+================================================================================
+ROW 21: Organic Search Source
+================================================================================
+
+📊 CURRENT MONTH:
+  ACT (C21):  =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+    → Value: 30
+  PLAN (D21): =HLOOKUP(D$1,$X:$BL,ROW(),FALSE)
+    → Value: 68
+
+📈 YEAR-TO-DATE:
+  ACT (J21):  =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL21:$AW21)
+    → Value: 549
+  PLAN (K21): =SUMIF($X$6:$AI$6,"<="&$C$3,$X21:$AI21)
+    → Value: 686
+
+📅 ROLLING 3-MONTH:
+  M-2 (Q21): =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    → Value: 49
+  M-1 (R21): =HLOOKUP(R$1,$X:$BL,ROW(),FALSE)
+    → Value: 49
+  M0  (S21): =HLOOKUP(S$1,$X:$BL,ROW(),FALSE)
+    → Value: 30
+
+================================================================================
+ROW 22: Referral Source
+================================================================================
+
+📊 CURRENT MONTH:
+  ACT (C22):  =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+    → Value: 22
+  PLAN (D22): =HLOOKUP(D$1,$X:$BL,ROW(),FALSE)
+    → Value: 15
+
+📈 YEAR-TO-DATE:
+  ACT (J22):  =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL22:$AW22)
+    → Value: 110
+  PLAN (K22): =SUMIF($X$6:$AI$6,"<="&$C$3,$X22:$AI22)
+    → Value: 462
+
+📅 ROLLING 3-MONTH:
+  M-2 (Q22): =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    → Value: 17
+  M-1 (R22): =HLOOKUP(R$1,$X:$BL,ROW(),FALSE)
+    → Value: 21
+  M0  (S22): =HLOOKUP(S$1,$X:$BL,ROW(),FALSE)
+    → Value: 22
+
+================================================================================
+ROW 23: Social Source
+================================================================================
+
+📊 CURRENT MONTH:
+  ACT (C23):  =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+    → Value: 16
+  PLAN (D23): =HLOOKUP(D$1,$X:$BL,ROW(),FALSE)
+    → Value: 41
+
+📈 YEAR-TO-DATE:
+  ACT (J23):  =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL23:$AW23)
+    → Value: 179
+  PLAN (K23): =SUMIF($X$6:$AI$6,"<="&$C$3,$X23:$AI23)
+    → Value: 327
+
+📅 ROLLING 3-MONTH:
+  M-2 (Q23): =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    → Value: 14
+  M-1 (R23): =HLOOKUP(R$1,$X:$BL,ROW(),FALSE)
+    → Value: 8
+  M0  (S23): =HLOOKUP(S$1,$X:$BL,ROW(),FALSE)
+    → Value: 16
+
+================================================================================
+ROW 24: Events Source
+================================================================================
+
+📊 CURRENT MONTH:
+  ACT (C24):  =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+    → Value: 8
+  PLAN (D24): =HLOOKUP(D$1,$X:$BL,ROW(),FALSE)
+    → Value: 20
+
+📈 YEAR-TO-DATE:
+  ACT (J24):  =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL24:$AW24)
+    → Value: 71
+  PLAN (K24): =SUMIF($X$6:$AI$6,"<="&$C$3,$X24:$AI24)
+    → Value: 175
+
+📅 ROLLING 3-MONTH:
+  M-2 (Q24): =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    → Value: 4
+  M-1 (R24): =HLOOKUP(R$1,$X:$BL,ROW(),FALSE)
+    → Value: 11
+  M0  (S24): =HLOOKUP(S$1,$X:$BL,ROW(),FALSE)
+    → Value: 8
+
+================================================================================
+MQL CALCULATION LOGIC SUMMARY
+================================================================================
+
+📋 DATA ORGANIZATION:
+  primary_sheet: Leads
+  source_data_columns: X through BL
+  reporting_columns: C, D (Current Month), J, K (YTD), Q-T (Rolling 3-mo)
+
+📊 MQL SEGMENTATION:
+  By Region: APAC (Row 13), EMEA (Row 14), USA (Row 15), Total Group (Row 16)
+  By Source: Paid Search (Row 19), Direct (Row 20), Organic Search (Row 21), Referral (Row 22), Social (Row 23), Events (Row 24)
+
+🧮 CALCULATION METHODS:
+
+  CURRENT_MONTH_ACTUALS:
+    Pattern: =HLOOKUP(C$1,$X:$BL,ROW(),FALSE)
+    Description: Looks up current month from source data using column header match
+
+  CURRENT_MONTH_PLAN:
+    Pattern: =HLOOKUP(D$1,$X:$BL,ROW(),FALSE)
+    Description: Same as actuals but references PLAN column header
+
+  YTD_ACTUALS:
+    Pattern: =SUMIF($AL$6:$AW$6,"<="&$C$3,$AL13:$AW13)
+    Description: Sums all months from start of year through current month
+
+  YTD_PLAN:
+    Pattern: =SUMIF($X$6:$AI$6,"<="&$C$3,$X13:$AI13)
+    Description: Same logic as YTD actuals but for planned values
+
+  ROLLING_3_MONTH:
+    Pattern: =HLOOKUP(Q$1,$X:$BL,ROW(),FALSE)
+    Description: Uses HLOOKUP for each of the 3 months (M-2, M-1, M0)
+
+  TOTALS:
+    Pattern: =SUM(C13:C15)
+    Description: Simple sum of regional values for Group totals
+
+📈 VARIANCE CALCULATIONS:
+  absolute_variance: =ACT - PLAN
+  attainment_percent: =IFERROR(ACT/PLAN,"-")
+  year_over_year: =IFERROR(ACT/PY-1,)
+
+✅ Complete analysis saved to: /Users/kumarkothapalli/Development/roller_business_requirements/logs/deep_mql_analysis.json
+
+================================================================================
+✅ COMPLETE ANALYSIS FINISHED
+================================================================================

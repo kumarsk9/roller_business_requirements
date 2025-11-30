@@ -1,0 +1,29 @@
+GCP Data warehouse Platform build
+- Identity and Access Management
+- Data Ingestion Foundation
+- Data Catalog
+- Security and Governance framework
+- CI/CD pipelines
+Upload source data sets - Salesforce
+Daily snapshots of MQL, inbound and outbound pipelines and enable trending
+Sales Volume of Stage 1 and Stage 2
+
+Technology Stack:
+- Workato for initial Ingestion
+- Google Cloud Storage
+- Google Cloud Platform (GCP)
+- BigQuery
+- dbt for transformations
+- Looker for visualizations
+- GitHub for version control
+- Terraform for infrastructure as code
+- Github actions for CI/CD
+- Dataplex for data governance
+- Data Catalog for metadata management
+- Secret Manager for managing sensitive information
+- Cloud IAM for access management
+- Cloud KMS for encryption management
+- VPC Service Controls for perimeter security
+- Cloud Audit Logs for monitoring and auditing
+- Cloud Monitoring for performance tracking
+- Cloud composer for orchestration

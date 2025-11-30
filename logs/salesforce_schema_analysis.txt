@@ -1,0 +1,757 @@
+Analyzing Salesforce schemas in: /Users/kumarkothapalli/Development/roller_business_requirements/salesforce_schemas
+
+Found 5 schema files:
+  - account_20251128_093211.json
+  - contact_20251128_093249.json
+  - lead_20251128_093221.json
+  - opportunity_20251128_093238.json
+  - user_20251128_093048.json
+
+================================================================================
+OBJECT: Account
+================================================================================
+Total Fields: 348
+Custom Fields: 285
+Standard Fields: 63
+Picklist Fields: 80
+Reference/Lookup Fields: 23
+
+--------------------------------------------------------------------------------
+FIELD TYPE DISTRIBUTION:
+--------------------------------------------------------------------------------
+  picklist                      :  80
+  string                        :  64
+  double                        :  55
+  multipicklist                 :  34
+  boolean                       :  28
+  reference                     :  23
+  textarea                      :  14
+  date                          :  14
+  url                           :  10
+  currency                      :  10
+  datetime                      :   7
+  address                       :   2
+  phone                         :   2
+  email                         :   2
+  id                            :   1
+  int                           :   1
+  location                      :   1
+
+--------------------------------------------------------------------------------
+REFERENCE/LOOKUP FIELDS (Relationships):
+--------------------------------------------------------------------------------
+  MasterRecordId                           -> Master Record ID
+  RecordTypeId                             -> Record Type ID
+  ParentId                                 -> Parent Account ID
+  OwnerId                                  -> Owner ID
+  CreatedById                              -> Created By ID
+  LastModifiedById                         -> Last Modified By ID
+  OperatingHoursId                         -> Operating Hour ID
+  ActivityMetricId                         -> Activity Metric ID
+  ActivityMetricRollupId                   -> Activity Metric Rollup ID
+  Billing_Contact__c                       -> Billing Contact [CUSTOM]
+  Primary_Contact__c                       -> Primary Contact [CUSTOM]
+  Billing_Manager__c                       -> Billing Manager [CUSTOM]
+  rh2__Describe__c                         -> Describe [CUSTOM]
+  Account_Manager__c                       -> Account Manager [CUSTOM]
+  BDR__c                                   -> BDR [CUSTOM]
+  Account_Executive__c                     -> Account Executive [CUSTOM]
+  maps__AssignmentRule__c                  -> Maps Assignment Rule [CUSTOM]
+  Paypal_Rate_Card__c                      -> Paypal Rate Card [CUSTOM]
+  TNI_Manager__c                           -> TNI Manager [CUSTOM]
+  RP_Rate_Card__c                          -> RP Rate Card [CUSTOM]
+  X3rd_Party_Rate_Card__c                  -> 3rd Party Rate Card [CUSTOM]
+  Partner_Account__c                       -> Partner Account [CUSTOM]
+  Executive_Sponsor__c                     -> Executive Sponsor [CUSTOM]
+
+--------------------------------------------------------------------------------
+PICKLIST FIELDS:
+--------------------------------------------------------------------------------
+  Type                                     -> Account Type
+  BillingStateCode                         -> Billing State/Province Code
+  BillingCountryCode                       -> Billing Country Code
+  BillingGeocodeAccuracy                   -> Billing Geocode Accuracy
+  ShippingStateCode                        -> Venue/Legal State/Province Code
+  ShippingCountryCode                      -> Venue/Legal Country Code
+  ShippingGeocodeAccuracy                  -> Shipping Geocode Accuracy
+  Industry                                 -> Industry
+  Ownership                                -> Ownership
+  Rating                                   -> Account Rating
+  CurrencyIsoCode                          -> Account Currency
+  AccountSource                            -> Account Source
+  Active_Plan__c                           -> Active Plan [CUSTOM]
+  Annual_Revenue_Range__c                  -> Annual Revenue Range/Venue [CUSTOM]
+  Category__c                              -> Category [CUSTOM]
+  GTM_Grouping__c                          -> GTM Grouping [CUSTOM]
+  Chargebee_Tenant__c                      -> Chargebee Tenant [CUSTOM]
+  Churn_Reason__c                          -> Churn Reason [CUSTOM]
+  Group__c                                 -> Group [CUSTOM]
+  Internal_Region__c                       -> Internal Region [CUSTOM]
+  Internal_Sub_Region__c                   -> Internal Sub-Region [CUSTOM]
+  Monthly_Transaction_Range__c             -> Monthly Transaction (Range) [CUSTOM]
+  No_Of_Employees_Range__c                 -> No. Of Employees (Range) [CUSTOM]
+  No_of_Available_Locations_Range__c       -> No. of Available Locations (Range) [CUSTOM]
+  Vertical__c                              -> Vertical (Retired) [CUSTOM]
+  Incumbent__c                             -> Incumbent [CUSTOM]
+  Partner_LinkedIn_Annoucement__c          -> Partner LinkedIn Announcement [CUSTOM]
+  Partner_Interested_In_Integration__c     -> Partner Interested In Integration? [CUSTOM]
+  Ownership_Type__c                        -> Ownership Type [CUSTOM]
+  Hierarchy_Type__c                        -> Hierarchy Type [CUSTOM]
+  Vertical_Customer__c                     -> Vertical (Customer) [CUSTOM]
+  Vertical_Internal__c                     -> Vertical (Internal) [CUSTOM]
+  Sub_Vertical_Internal__c                 -> Sub Vertical (Internal) [CUSTOM]
+  Theater__c                               -> Theater [CUSTOM]
+  Region__c                                -> DELETE Region [CUSTOM]
+  Segment_New__c                           -> Segment (New) [CUSTOM]
+  Vertical_Group__c                        -> Vertical Group [CUSTOM]
+  Sub_Tags__c                              -> Sub Tags [CUSTOM]
+  Outbound_Status__c                       -> Outbound Status [CUSTOM]
+  AM_Status__c                             -> CSM Health Status [CUSTOM]
+  DOZISF__ZoomInfo_Enrich_Status__c        -> ZoomInfo Enrich Status [CUSTOM]
+  Partner_Status__c                        -> Partner Status [CUSTOM]
+  Priority__c                              -> Priority [CUSTOM]
+  Partner_Integration_Status__c            -> Partner Integration Status [CUSTOM]
+  Partner_TAM__c                           -> Partner TAM [CUSTOM]
+  Partner_Qualification_GTM__c             -> Partner GTM Alignment [CUSTOM]
+  Partner_Goal_Alignment__c                -> Partner Goal Alignment [CUSTOM]
+  Partner_Revenue_Potential__c             -> Partner Revenue Potential [CUSTOM]
+  TPartner_Technical_Compatibility__c      -> Partner Tech Compatibility (Tech Only) [CUSTOM]
+  Vertical_2025__c                         -> Experience Category [CUSTOM]
+  Sub_Vertical__c                          -> Sub Vertical [CUSTOM]
+  TNI_Exit_Pulse__c                        -> Overall Onboarding Experience [CUSTOM]
+  Enablement_Month__c                      -> Enablement Month [CUSTOM]
+  ROLLER_Enablement_required__c            -> ROLLER Enablement required? [CUSTOM]
+  NDA_Sent__c                              -> NDA Sent [CUSTOM]
+  Partner_Agreement_Sent__c                -> Partner Agreement Sent [CUSTOM]
+  TNI_Implementation_Model__c              -> TNI Implementation Model [CUSTOM]
+  Partner_Tier__c                          -> Partner Tier [CUSTOM]
+  Partner_Directory__c                     -> Partner Directory [CUSTOM]
+  Partner_broadcast__c                     -> Partner Broadcast [CUSTOM]
+  ROLLER_Team_Enablement__c                -> ROLLER Team Enablement [CUSTOM]
+  Bilateral_Referral_Agreement_Signed__c   -> Bilateral Referral Agreement Signed [CUSTOM]
+  Onboarding_Health__c                     -> Onboarding Health [CUSTOM]
+  Payment_Gateway__c                       -> Payment Gateway [CUSTOM]
+  Platform_Design_Sign_Off__c              -> Platform Design Sign-Off [CUSTOM]
+  Avoma_Company_Country__c                 -> Avoma Company Country [CUSTOM]
+  Momentum_Company_Country__c              -> Momentum Company Country [CUSTOM]
+  Avoma_Company_State__c                   -> Avoma Company State [CUSTOM]
+  Momentum_Company_State__c                -> Momentum Company State [CUSTOM]
+  Avoma_Annual_Revenue_Range__c            -> Avoma Annual Revenue Range [CUSTOM]
+  Momentum_Annual_Revenue_Range__c         -> Momentum Annual Revenue Range [CUSTOM]
+  Avoma_Vertical__c                        -> Avoma Vertical [CUSTOM]
+  Avoma_Sub_Vertical__c                    -> Avoma Sub Vertical [CUSTOM]
+  Momentum_Vertical__c                     -> Momentum Vertical [CUSTOM]
+  Momentum_SUb_Vertical__c                 -> Momentum Sub Vertical [CUSTOM]
+  Have_Valid_Website__c                    -> Have Valid Website? [CUSTOM]
+  Customer_Signal__c                       -> Customer Signal [CUSTOM]
+  Account_Tier__c                          -> Account Tier [CUSTOM]
+  Clay_Vertical__c                         -> Clay Vertical [CUSTOM]
+  Clay_Sub_Vertical__c                     -> Clay Sub Vertical [CUSTOM]
+
+--------------------------------------------------------------------------------
+CUSTOM FIELDS (__c suffix or custom=true):
+--------------------------------------------------------------------------------
+  Active_Plan__c                           | picklist        | Active Plan
+  Annual_Revenue_Range__c                  | picklist        | Annual Revenue Range/Venue
+  At_Risk__c                               | boolean         | At Risk
+  Attractions__c                           | multipicklist   | Attractions
+  Billing_Contact__c                       | reference       | Billing Contact
+  Billing_Name__c                          | string          | Billing Company Name
+  Category__c                              | picklist        | Category
+  GTM_Grouping__c                          | picklist        | GTM Grouping
+  SC_Verified__c                           | boolean         | SC Verified
+  Chargebee_Tenant__c                      | picklist        | Chargebee Tenant
+  Churn_Reason_Other__c                    | textarea        | Churn Reason Other
+  Churn_Reason__c                          | picklist        | Churn Reason
+  Customer_Since__c                        | date            | Customer Since
+  Geo_Location__Latitude__s                | double          | Geo Location (Latitude)
+  Geo_Location__Longitude__s               | double          | Geo Location (Longitude)
+  Geo_Location__c                          | location        | Geo Location
+  Group__c                                 | picklist        | Group
+  HS_IP_Country__c                         | string          | HS IP Country
+  HS_IP_State__c                           | string          | HS IP State
+  Internal_Region__c                       | picklist        | Internal Region
+  Internal_Sub_Region__c                   | picklist        | Internal Sub-Region
+  Lead_Conversion_Domain__c                | string          | Lead Conversion Domain
+  MRR__c                                   | currency        | MRR
+  Monthly_Transaction_Range__c             | picklist        | Monthly Transaction (Range)
+  No_Of_Employees_Range__c                 | picklist        | No. Of Employees (Range)
+  No_of_Available_Locations_Range__c       | picklist        | No. of Available Locations (Range)
+  Of_Managed_Venues__c                     | double          | # Of Managed Venues
+  Parent_Key__c                            | string          | Parent Key
+  Primary_Contact__c                       | reference       | Primary Contact
+  Reporting_Pod__c                         | string          | Reporting Pod
+  Tags__c                                  | multipicklist   | Tags
+  Test_Account__c                          | boolean         | Test Account
+  Unique_Venue_Id__c                       | string          | Unique Venue Id
+  Venue_ID__c                              | string          | Venue ID
+  Vertical__c                              | picklist        | Vertical (Retired)
+  Open_Renewal_Opportunity__c              | double          | Open Renewal Opportunity
+  Billing_Manager__c                       | reference       | Billing Manager
+  of_Brand_Venues__c                       | double          | # of Brand Venues
+  Segment__c                               | string          | Segment
+  Dev_Id__c                                | string          | Dev Id
+  Billing_Email__c                         | email           | Billing Email
+  HS_AccountId__c                          | string          | HS AccountId
+  scProcessed__c                           | boolean         | scProcessed
+  Sync_To_EverAfter__c                     | boolean         | Sync To EverAfter?
+  Billing_Subscription_Id__c               | string          | Billing Subscription Id
+  Company_LinkedIn_Page__c                 | url             | Company LinkedIn Page
+  HQ_Subscription_Id__c                    | string          | HQ Subscription Id
+  Gong__Gong_Count__c                      | double          | Gong Count
+  Validated_Date__c                        | date            | Validated Date
+  Incumbent__c                             | picklist        | Incumbent
+
+  ... and 235 more custom fields
+
+================================================================================
+OBJECT: Contact
+================================================================================
+Total Fields: 121
+Custom Fields: 46
+Standard Fields: 75
+Picklist Fields: 17
+Reference/Lookup Fields: 10
+
+--------------------------------------------------------------------------------
+FIELD TYPE DISTRIBUTION:
+--------------------------------------------------------------------------------
+  string                        :  35
+  picklist                      :  17
+  boolean                       :  16
+  datetime                      :  12
+  reference                     :  10
+  double                        :   7
+  phone                         :   6
+  textarea                      :   5
+  date                          :   4
+  email                         :   3
+  address                       :   2
+  url                           :   2
+  id                            :   1
+  multipicklist                 :   1
+
+--------------------------------------------------------------------------------
+REFERENCE/LOOKUP FIELDS (Relationships):
+--------------------------------------------------------------------------------
+  MasterRecordId                           -> Master Record ID
+  AccountId                                -> Company Name
+  ReportsToId                              -> Reports To ID
+  OwnerId                                  -> Owner ID
+  CreatedById                              -> Created By ID
+  LastModifiedById                         -> Last Modified By ID
+  ActivityMetricId                         -> Activity Metric ID
+  ActivityMetricRollupId                   -> Activity Metric Rollup ID
+  Ultimate_Account__c                      -> Ultimate Account [CUSTOM]
+  Outreach_Current_Sequence_User_ID__c     -> Current Sequence User Integration ID [CUSTOM]
+
+--------------------------------------------------------------------------------
+PICKLIST FIELDS:
+--------------------------------------------------------------------------------
+  Salutation                               -> Salutation
+  OtherStateCode                           -> Other State/Province Code
+  OtherCountryCode                         -> Other Country Code
+  OtherGeocodeAccuracy                     -> Other Geocode Accuracy
+  MailingStateCode                         -> Mailing State/Province Code
+  MailingCountryCode                       -> Mailing Country Code
+  MailingGeocodeAccuracy                   -> Mailing Geocode Accuracy
+  LeadSource                               -> First Lead Source
+  CurrencyIsoCode                          -> Contact Currency
+  Pronouns                                 -> Pronouns
+  GenderIdentity                           -> Gender Identity
+  ContactSource                            -> Creation Source
+  Area_Of_Responsibility__c                -> Area Of Responsibility [CUSTOM]
+  HS_Latest_Source__c                      -> Latest Marketing Channel [CUSTOM]
+  Persona__c                               -> Persona [CUSTOM]
+  Persona_Title__c                         -> Persona Title [CUSTOM]
+  LID__No_longer_at_Company__c             -> Not at Company Flag [CUSTOM]
+
+--------------------------------------------------------------------------------
+CUSTOM FIELDS (__c suffix or custom=true):
+--------------------------------------------------------------------------------
+  Area_Of_Responsibility__c                | picklist        | Area Of Responsibility
+  HS_Latest_Source_Drill_Down_1__c         | string          | HS Latest Source Drill-Down 1
+  HS_Latest_Source__c                      | picklist        | Latest Marketing Channel
+  Last_Engagement_Date__c                  | datetime        | Last Engagement Date
+  LinkedIn_URL__c                          | url             | LinkedIn URL
+  Opted_out_of_email_One_To_One__c         | boolean         | Opted out of email: One To One
+  Phone_Number_Only__c                     | string          | Phone (Number Only)
+  Test_Contact__c                          | boolean         | Test Contact
+  Secondary_Email__c                       | email           | Secondary Email
+  Email_Domain__c                          | string          | Email Domain
+  Created_By_Avoma__c                      | boolean         | Created By Avoma
+  Created_By_Momentum__c                   | boolean         | Created By Momentum
+  Persona__c                               | picklist        | Persona
+  Persona_Title__c                         | picklist        | Persona Title
+  Outreach_Actively_Being_Sequenced__c     | boolean         | Actively Being Sequenced
+  Outreach_Current_Sequence_ID__c          | string          | Current Sequence ID
+  Outreach_Current_Sequence_Name__c        | string          | Current Sequence Name
+  Outreach_Current_Sequence_Status__c      | textarea        | Current Sequence Status
+  Outreach_Current_Sequence_Step_Number__c | double          | Current Sequence Step Number
+  HS_No_of_Form_Submissions__c             | double          | HS No. of Form Submissions
+  Outreach_Current_Sequence_Step_Type__c   | string          | Current Sequence Step Type
+  Email_Deliverability_Status__c           | string          | Email Deliverability Status
+  Account_name__c                          | string          | Account name
+  ZD_External_ID__c                        | string          | External ID
+  Zensf__Contact_External_ID__c            | string          | Contact External ID
+  Zensf__Migrated_From_Zendesk__c          | boolean         | Migrated From Zendesk
+  Role__c                                  | string          | Role
+  Email__c                                 | email           | Email
+  PD_IsAccountOwner__c                     | boolean         | PD IsAccountOwner
+  PD_IsBillingContact__c                   | boolean         | PD Is Billing Contact
+  PD_IsPrimaryContact__c                   | boolean         | PD Is Primary Contact
+  PD_IsTechnicalContact__c                 | boolean         | PD Technical Contact
+  PD_Venue_GUID__c                         | string          | PD Venue GUID
+  PD_Venue_Manager_Role__c                 | string          | PD Venue Manager Role
+  Ultimate_Account__c                      | reference       | Ultimate Account
+  TNI_Last_CSAT_Sent_Date__c               | date            | TNI Last CSAT Sent Date
+  Outreach_Current_Sequence_Task_Due_Date__c | datetime        | Current Sequence Task Due Date
+  Outreach_Current_Sequence_User_ID__c     | reference       | Current Sequence User Integration ID
+  Outreach_Date_Added_to_Sequence__c       | date            | Date Added to Sequence
+  Outreach_Finished_Sequences__c           | textarea        | Finished Sequences
+  Outreach_Number_of_Active_Sequences__c   | string          | Number of Active Sequences
+  Outreach_Number_of_Active_Tasks__c       | double          | Number of Active Tasks
+  Tags__c                                  | multipicklist   | Tags
+  LID__LinkedIn_Company_Id__c              | string          | LinkedIn Company Id
+  LID__LinkedIn_Member_Token__c            | string          | LinkedIn Member Token
+  LID__No_longer_at_Company__c             | picklist        | Not at Company Flag
+
+================================================================================
+OBJECT: Lead
+================================================================================
+Total Fields: 274
+Custom Fields: 208
+Standard Fields: 66
+Picklist Fields: 49
+Reference/Lookup Fields: 17
+
+--------------------------------------------------------------------------------
+FIELD TYPE DISTRIBUTION:
+--------------------------------------------------------------------------------
+  string                        :  82
+  picklist                      :  49
+  boolean                       :  30
+  datetime                      :  29
+  double                        :  25
+  reference                     :  17
+  textarea                      :  14
+  date                          :   9
+  multipicklist                 :   5
+  url                           :   4
+  phone                         :   3
+  email                         :   2
+  id                            :   1
+  address                       :   1
+  currency                      :   1
+  int                           :   1
+  location                      :   1
+
+--------------------------------------------------------------------------------
+REFERENCE/LOOKUP FIELDS (Relationships):
+--------------------------------------------------------------------------------
+  MasterRecordId                           -> Master Record ID
+  OwnerId                                  -> Owner ID
+  ConvertedAccountId                       -> Converted Account ID
+  ConvertedContactId                       -> Converted Contact ID
+  ConvertedOpportunityId                   -> Converted Opportunity ID
+  CreatedById                              -> Created By ID
+  LastModifiedById                         -> Last Modified By ID
+  ActivityMetricId                         -> Activity Metric ID
+  ActivityMetricRollupId                   -> Activity Metric Rollup ID
+  Account__c                               -> Account [CUSTOM]
+  Assigned_AE__c                           -> Override Suggested AE [CUSTOM]
+  List_Import__c                           -> List Import [CUSTOM]
+  Suggested_AE__c                          -> Suggested AE [CUSTOM]
+  maps__AssignmentRule__c                  -> Maps Assignment Rule [CUSTOM]
+  Referral_Customer_Account__c             -> Referral Customer Account [CUSTOM]
+  Partner_Account__c                       -> Partner Account [CUSTOM]
+  Outreach_Current_Sequence_User_ID__c     -> Current Sequence User Integration ID [CUSTOM]
+
+--------------------------------------------------------------------------------
+PICKLIST FIELDS:
+--------------------------------------------------------------------------------
+  Salutation                               -> Salutation
+  StateCode                                -> State/Province Code
+  CountryCode                              -> Country Code
+  GeocodeAccuracy                          -> Geocode Accuracy
+  LeadSource                               -> First Lead Source
+  Status                                   -> Status
+  Industry                                 -> Industry
+  Rating                                   -> Rating
+  CurrencyIsoCode                          -> Lead Currency
+  Pronouns                                 -> Pronouns
+  GenderIdentity                           -> Gender Identity
+  Annual_Revenue__c                        -> Annual Revenue Range/Venue [CUSTOM]
+  Area_of_Responsibility__c                -> Area of Responsibility [CUSTOM]
+  Category__c                              -> Category [CUSTOM]
+  DQ_Reason__c                             -> DQ Reason [CUSTOM]
+  HS_Latest_Source__c                      -> Latest Marketing Channel [CUSTOM]
+  HS_Lead_Status__c                        -> HS Lead Status [CUSTOM]
+  HS_Lifecycle_Stage__c                    -> HS Lifecycle Stage [CUSTOM]
+  HS_Original_Source__c                    -> Original Marketing Channel [CUSTOM]
+  Incumbent_solution__c                    -> Incumbent Solution [CUSTOM]
+  Internal_Region__c                       -> Internal Region [CUSTOM]
+  Internal_Sub_Region__c                   -> Internal Sub-Region [CUSTOM]
+  Latest_Lead_Source__c                    -> Latest Lead Source [CUSTOM]
+  Monthly_Transaction_Range__c             -> Monthly Transaction (Range) [CUSTOM]
+  No_Of_Employees__c                       -> No. Of Employees (Range) [CUSTOM]
+  No_of_Available_Locations_Range__c       -> No. of Available Locations (Range) [CUSTOM]
+  Opportunity_Currency__c                  -> Opportunity Currency [CUSTOM]
+  Opportunity_Type__c                      -> Opportunity Type [CUSTOM]
+  Priority__c                              -> Priority [CUSTOM]
+  Referral_Channel__c                      -> Referral Channel [CUSTOM]
+  Vertical__c                              -> Vertical (Retired) [CUSTOM]
+  DQ_Sub_Reason__c                         -> DQ Sub Reason [CUSTOM]
+  Opportunity_Sub_Type__c                  -> Opportunity Sub Type [CUSTOM]
+  Gong__Flow_Status__c                     -> Engage Flow Status [CUSTOM]
+  Converting_Outbound_Activity__c          -> Converting Outbound Activity [CUSTOM]
+  Nurture_Reason__c                        -> Nurture Reason [CUSTOM]
+  Nurture_Sub_Reason__c                    -> Nurture Sub Reason [CUSTOM]
+  Persona__c                               -> Persona [CUSTOM]
+  Persona_Title__c                         -> Persona Title [CUSTOM]
+  Theater__c                               -> Theater [CUSTOM]
+  Vertical_Customer__c                     -> Vertical (Customer) [CUSTOM]
+  Vertical_Internal__c                     -> Vertical (Internal) [CUSTOM]
+  Sub_Vertical_Internal__c                 -> Sub Vertical (Internal) [CUSTOM]
+  DOZISF__ZoomInfo_Enrich_Status__c        -> ZoomInfo Enrich Status [CUSTOM]
+  Vertical_2025__c                         -> Experience Category [CUSTOM]
+  Sub_Vertical_2025__c                     -> Sub Vertical [CUSTOM]
+  iCapture_Lead_Type__c                    -> iCapture Lead Type [CUSTOM]
+  Partner_Contribution__c                  -> Partner Contribution [CUSTOM]
+  Have_Valid_Website__c                    -> Have Valid Website? [CUSTOM]
+
+--------------------------------------------------------------------------------
+CUSTOM FIELDS (__c suffix or custom=true):
+--------------------------------------------------------------------------------
+  Account__c                               | reference       | Account
+  Annual_Revenue__c                        | picklist        | Annual Revenue Range/Venue
+  Area_of_Responsibility__c                | picklist        | Area of Responsibility
+  Assigned_AE__c                           | reference       | Override Suggested AE
+  Assignment_Day_GMT__c                    | string          | Assignment Day (GMT)
+  Assignment_Hour_GMT__c                   | double          | Assignment Hour (GMT)
+  Category__c                              | picklist        | Category
+  Competitor_Notes_Why__c                  | textarea        | Competitor Notes (Why)
+  Competitor_s__c                          | multipicklist   | Competitor(s)
+  Customer_Notes__c                        | textarea        | Customer Notes
+  DQ_Notes__c                              | textarea        | DQ Notes
+  DQ_Reason__c                             | picklist        | DQ Reason
+  Decision_Team__c                         | textarea        | Decision Team
+  Email_Deliverability_Status__c           | string          | Email Deliverability Status
+  Email_Domain__c                          | string          | Email Domain
+  Events_Attended__c                       | multipicklist   | Events Attended
+  Ever_Inbound__c                          | boolean         | Ever Inbound
+  Ever_Outbound__c                         | boolean         | Ever Outbound
+  First_Outbound_Activity__c               | datetime        | First Outbound Activity
+  Geo_Location__Latitude__s                | double          | Geo Location (Latitude)
+  Geo_Location__Longitude__s               | double          | Geo Location (Longitude)
+  Geo_Location__c                          | location        | Geo Location
+  HS_First_Page_Seen__c                    | textarea        | HS First Page Seen
+  HS_First_Referring_Site__c               | textarea        | HS First Referring Site
+  HS_First_Touch_Converting_Campaign__c    | string          | HS First Touch Converting Campaign
+  HS_Form_Submission_Timestamp__c          | datetime        | HS Form Submission Timestamp
+  HS_IP_City__c                            | string          | HS IP City
+  HS_IP_Country_Code__c                    | string          | HS IP Country Code
+  HS_IP_Country__c                         | string          | HS IP Country
+  HS_IP_State_Region_Code__c               | string          | HS IP State/Region Code
+  HS_IP_State_Region__c                    | string          | HS IP State/Region
+  HS_IP_Timezone__c                        | string          | HS IP Timezone
+  HS_Id__c                                 | string          | HS Id
+  HS_Last_Form_Submission_Date__c          | datetime        | HS Last Form Submission Date
+  HS_Last_Form_Submission__c               | string          | HS Last Form Submission
+  HS_Last_Marketing_Email_Click_Date__c    | datetime        | HS Last Marketing Email Click Date
+  HS_Last_Marketing_Email_Name__c          | string          | HS Last Marketing Email Name
+  HS_Last_Marketing_Email_Open_Date__c     | datetime        | HS Last Marketing Email Open Date
+  HS_Last_Marketing_Email_Reply_Date__c    | datetime        | HS Last Marketing Email Reply Date
+  HS_Last_Marketing_Email_Send_Date__c     | datetime        | HS Last Marketing Email Send Date
+  HS_Last_Page_Seen__c                     | textarea        | HS Last Page Seen
+  HS_Last_Referring_Site__c                | textarea        | HS Last Referring Site
+  HS_Latest_Source_Drill_Down_1__c         | string          | HS Latest Source Drill-Down 1
+  HS_Latest_Source_Drill_Down_2__c         | string          | HS Latest Source Drill-Down 2
+  HS_Latest_Source__c                      | picklist        | Latest Marketing Channel
+  HS_Latest_source_date__c                 | datetime        | HS Latest source date
+  HS_Lead_Status__c                        | picklist        | HS Lead Status
+  HS_Lifecycle_Stage__c                    | picklist        | HS Lifecycle Stage
+  HS_Marketing_emails_bounced__c           | double          | HS Marketing emails bounced
+  HS_Marketing_emails_clicked__c           | double          | HS Marketing emails clicked
+
+  ... and 158 more custom fields
+
+================================================================================
+OBJECT: Opportunity
+================================================================================
+Total Fields: 335
+Custom Fields: 283
+Standard Fields: 52
+Picklist Fields: 30
+Reference/Lookup Fields: 32
+
+--------------------------------------------------------------------------------
+FIELD TYPE DISTRIBUTION:
+--------------------------------------------------------------------------------
+  textarea                      :  70
+  string                        :  50
+  double                        :  38
+  reference                     :  32
+  currency                      :  32
+  boolean                       :  31
+  picklist                      :  30
+  date                          :  20
+  datetime                      :  14
+  int                           :   6
+  percent                       :   5
+  multipicklist                 :   3
+  id                            :   1
+  location                      :   1
+  email                         :   1
+  url                           :   1
+
+--------------------------------------------------------------------------------
+REFERENCE/LOOKUP FIELDS (Relationships):
+--------------------------------------------------------------------------------
+  AccountId                                -> Company Name
+  RecordTypeId                             -> Record Type ID
+  CampaignId                               -> Campaign ID
+  Pricebook2Id                             -> Price Book ID
+  OwnerId                                  -> Owner ID
+  CreatedById                              -> Created By ID
+  LastModifiedById                         -> Last Modified By ID
+  ContactId                                -> Contact ID
+  SyncedQuoteId                            -> Quote ID
+  ContractId                               -> Contract ID
+  LastAmountChangedHistoryId               -> Opportunity History ID
+  LastCloseDateChangedHistoryId            -> Opportunity History ID
+  ActivityMetricId                         -> Activity Metric ID
+  ActivityMetricRollupId                   -> Activity Metric Rollup ID
+  BDR__c                                   -> Sourced By [CUSTOM]
+  Sales_Engineer_1__c                      -> Sales Engineer 1 [CUSTOM]
+  Executive_Sponsor__c                     -> Executive Sponsor [CUSTOM]
+  Sales_Engineer__c                        -> Sales Engineer [CUSTOM]
+  TNI_Manager__c                           -> TNI Manager [CUSTOM]
+  Parent_Opportunity__c                    -> Parent Opportunity [CUSTOM]
+  Referral_Customer_Account__c             -> Referral Customer Account [CUSTOM]
+  Partner_Account__c                       -> Partner Account [CUSTOM]
+  Renewal_Service_Contract__c              -> Renewal Service Contract [CUSTOM]
+  Renewal_Manager__c                       -> Renewal Manager [CUSTOM]
+  Renewal_Contact_1__c                     -> Renewal Contact 1 [CUSTOM]
+  Renewal_Contact_2__c                     -> Renewal Contact 2 [CUSTOM]
+  Renewal_Contact_3__c                     -> Renewal Contact 3 [CUSTOM]
+  Renewal_Contact_4__c                     -> Renewal Contact 4 [CUSTOM]
+  Renewal_Contact_5__c                     -> Renewal Contact 5 [CUSTOM]
+  Old_Master_Account__c                    -> Old Master Account [CUSTOM]
+  Churn_Ticket__c                          -> Churn Ticket [CUSTOM]
+  Outreach_Last_Touch_Contact__c           -> Last Touch Contact [CUSTOM]
+
+--------------------------------------------------------------------------------
+PICKLIST FIELDS:
+--------------------------------------------------------------------------------
+  StageName                                -> Stage
+  Type                                     -> Opportunity Type
+  LeadSource                               -> First Lead Source
+  ForecastCategory                         -> Forecast Category
+  ForecastCategoryName                     -> Forecast Category
+  CurrencyIsoCode                          -> Opportunity Currency
+  Agreed_to_a_Case_Study__c                -> Agreed to a Case Study? [CUSTOM]
+  Loss_Reason__c                           -> Loss Reason [CUSTOM]
+  Converting_Lead_Source__c                -> Converting Lead Source [CUSTOM]
+  Converting_Marketing_Channel__c          -> Converting Marketing Channel [CUSTOM]
+  Incumbent_Solution__c                    -> Incumbent Solution [CUSTOM]
+  Internal_Region__c                       -> Internal Region [CUSTOM]
+  Internal_Sub__c                          -> Internal Sub-Region [CUSTOM]
+  Type__c                                  -> Type [CUSTOM]
+  Sub_Type__c                              -> Sub Type [CUSTOM]
+  Token_Migration_Required__c              -> Token Migration Required? [CUSTOM]
+  TNI_Approval_Status__c                   -> TNI Approval Status [CUSTOM]
+  Renewal_SKU_Adjustment__c                -> Renewal SKU Adjustment [CUSTOM]
+  SA_Status__c                             -> SA Status [CUSTOM]
+  Partner_Contribution__c                  -> Partner Contribution [CUSTOM]
+  EB_Lead_Source__c                        -> EB Lead Source [CUSTOM]
+  Renewal_Uplift__c                        -> Renewal Uplift [CUSTOM]
+  S1_Status__c                             -> S1 Status [CUSTOM]
+  Converting_Outbound_Activity__c          -> Converting Outbound Activity [CUSTOM]
+  Avoma_C_Competition__c                   -> Avoma (C) Competition [CUSTOM]
+  Momentum_C_Competition__c                -> Momentum (C) Competition [CUSTOM]
+  Avoma_Forecast_Category__c               -> Avoma Forecast Category [CUSTOM]
+  Momentum_Forecast_Category__c            -> Momentum Forecast Category [CUSTOM]
+  Avoma_Incumbent_Solution__c              -> Avoma Incumbent Solution [CUSTOM]
+  Momentum_Incumbent_Solution__c           -> Momentum Incumbent Solution [CUSTOM]
+
+--------------------------------------------------------------------------------
+CUSTOM FIELDS (__c suffix or custom=true):
+--------------------------------------------------------------------------------
+  Budget_Confirmed__c                      | boolean         | Budget Confirmed
+  Discovery_Completed__c                   | boolean         | Discovery Completed
+  ROI_Analysis_Completed__c                | boolean         | ROI Analysis Completed
+  Agreed_to_a_Case_Study__c                | picklist        | Agreed to a Case Study?
+  Loss_Reason__c                           | picklist        | Loss Reason
+  Attractions__c                           | multipicklist   | Attractions
+  Average_Annual_Revenue_Venue__c          | currency        | Average Annual Revenue/Venue
+  Average_Annual_Transactions_Venue__c     | double          | Average Annual Transactions/Venue
+  BDR__c                                   | reference       | Sourced By
+  Sales_Engineer_1__c                      | reference       | Sales Engineer 1
+  C_Champion__c                            | textarea        | (C) Champion
+  Cart_Size__c                             | double          | Current Cart Size
+  Competitor_Notes_Why__c                  | textarea        | Competitor Notes (Why)
+  Competitor_s__c                          | multipicklist   | (C) Competition
+  Converting_Inbound__c                    | boolean         | Converting Inbound
+  Converting_Lead_Source_Detail__c         | string          | Converting Lead Source Detail
+  Converting_Lead_Source__c                | picklist        | Converting Lead Source
+  Converting_Marketing_Channel__c          | picklist        | Converting Marketing Channel
+  Converting_Outbound__c                   | boolean         | Converting Outbound
+  Current_Online_Conversion_Rate__c        | percent         | Current Online Conversion Rate
+  Customer_Notes__c                        | textarea        | Customer Notes
+  Decision_Criteria__c                     | textarea        | (D) Decision Criteria
+  Decision_Process_Notes__c                | textarea        | (D) Decision Process
+  Decision_Team__c                         | textarea        | Decision Team
+  Demo_Notes__c                            | textarea        | Demo Notes
+  E_Economic_Buyer__c                      | textarea        | (E) Economic Buyer
+  Executive_Sponsor_Notes__c               | textarea        | Executive Sponsor Notes
+  Executive_Sponsor__c                     | reference       | Executive Sponsor
+  First_Pipeline_ACV__c                    | currency        | S2 Piped ACV
+  Geo_Location__Latitude__s                | double          | Geo Location (Latitude)
+  Geo_Location__Longitude__s               | double          | Geo Location (Longitude)
+  Geo_Location__c                          | location        | Geo Location
+  Impact_Metrics__c                        | textarea        | (M) Impact Metrics
+  Implementation_Start_Date__c             | date            | Implementation Start Date
+  Incumbent_Solution__c                    | picklist        | Incumbent Solution
+  Internal_Region__c                       | picklist        | Internal Region
+  Internal_Sub__c                          | picklist        | Internal Sub-Region
+  Lead_Id__c                               | string          | Lead Id
+  Manager_Notes__c                         | textarea        | Manager Notes
+  Next_Step_Summary__c                     | textarea        | Next Step Summary
+  Next_Step_due_date__c                    | date            | Next Step due date
+  Ownership_Structure__c                   | textarea        | Ownership Structure
+  POS_Devices__c                           | textarea        | POS Devices
+  PO__c                                    | string          | PO #
+  Pain_Gain__c                             | textarea        | (I) Identify Pain/Gain
+  Personal_Priority__c                     | textarea        | Personal Priority
+  Pipeline_Date__c                         | datetime        | Pipeline Date
+  Predictive_Scoring__c                    | double          | Predictive Scoring
+  Qualified_Date__c                        | datetime        | Qualified Date
+  ROLLER_Pricing_Notes__c                  | textarea        | ROLLER Pricing Notes
+
+  ... and 233 more custom fields
+
+================================================================================
+OBJECT: User
+================================================================================
+Total Fields: 206
+Custom Fields: 16
+Standard Fields: 190
+Picklist Fields: 20
+Reference/Lookup Fields: 9
+
+--------------------------------------------------------------------------------
+FIELD TYPE DISTRIBUTION:
+--------------------------------------------------------------------------------
+  boolean                       : 114
+  string                        :  27
+  picklist                      :  20
+  datetime                      :  10
+  reference                     :   9
+  url                           :   8
+  textarea                      :   4
+  phone                         :   4
+  double                        :   2
+  email                         :   2
+  date                          :   2
+  id                            :   1
+  address                       :   1
+  int                           :   1
+  multipicklist                 :   1
+
+--------------------------------------------------------------------------------
+REFERENCE/LOOKUP FIELDS (Relationships):
+--------------------------------------------------------------------------------
+  UserRoleId                               -> Role ID
+  ProfileId                                -> Profile ID
+  DelegatedApproverId                      -> Delegated Approver ID
+  ManagerId                                -> Manager ID
+  CreatedById                              -> Created By ID
+  LastModifiedById                         -> Last Modified By ID
+  ContactId                                -> Contact ID
+  AccountId                                -> Account ID
+  CallCenterId                             -> Call Center ID
+
+--------------------------------------------------------------------------------
+PICKLIST FIELDS:
+--------------------------------------------------------------------------------
+  StateCode                                -> State/Province Code
+  CountryCode                              -> Country Code
+  GeocodeAccuracy                          -> Geocode Accuracy
+  TimeZoneSidKey                           -> Time Zone
+  LocaleSidKey                             -> Locale
+  EmailEncodingKey                         -> Email Encoding
+  DefaultCurrencyIsoCode                   -> Default Currency ISO Code
+  CurrencyIsoCode                          -> Currency ISO Code
+  UserType                                 -> User Type
+  StartDay                                 -> Start of Day
+  EndDay                                   -> End of Day
+  LanguageLocaleKey                        -> Language
+  PortalRole                               -> Portal Role Level
+  DigestFrequency                          -> Chatter Email Highlights Frequency
+  DefaultGroupNotificationFrequency        -> Default Notification Frequency when Joining Groups
+  dfsle__Status__c                         -> DocuSign User Status [CUSTOM]
+  Approver_Role__c                         -> Approver Role [CUSTOM]
+  Region__c                                -> Region [CUSTOM]
+  Sub_Region__c                            -> Sub Region [CUSTOM]
+  ZD_Access__c                             -> Access [CUSTOM]
+
+--------------------------------------------------------------------------------
+CUSTOM FIELDS (__c suffix or custom=true):
+--------------------------------------------------------------------------------
+  dfsle__CanManageAccount__c               | boolean         | Can Manage DocuSign Account
+  dfsle__Provisioned__c                    | date            | DocuSign Provisioned Date
+  dfsle__Status__c                         | picklist        | DocuSign User Status
+  dfsle__Username__c                       | string          | DocuSign Username
+  Approver_Role__c                         | picklist        | Approver Role
+  Calendly_Link__c                         | url             | Calendly Link
+  Meeting_URL__c                           | url             | Meeting URL
+  Region__c                                | picklist        | Region
+  Segment__c                               | multipicklist   | Segment
+  Signer__c                                | boolean         | Signer
+  Sub_Region__c                            | picklist        | Sub Region
+  Zensf__Migrated_From_Zendesk__c          | boolean         | Migrated From Zendesk
+  Zensf__User_External_ID__c               | string          | User External ID
+  Zensf__Zendesk_User_Id__c                | string          | Zendesk User Id
+  ZD_Access__c                             | picklist        | Access
+  User_Role__c                             | string          | User Role
+
+
+================================================================================
+RECOMMENDED ADDITIONAL SCHEMA OBJECTS TO EXTRACT
+================================================================================
+
+🔴 CRITICAL - Required for dimensional model:
+   - Campaign
+     Reason: Marketing attribution tracking (CampaignId in Opportunity/Lead)
+   - RecordType
+     Reason: Different record types for Accounts/Opportunities
+
+⚪ OPTIONAL - May be useful depending on requirements:
+   - ActivityMetric
+   - ActivityMetricRollup
+   - CallCenter
+   - Contract
+   - ConvertedAccount
+   - ConvertedContact
+   - ConvertedOpportunity
+   - DelegatedApprover
+   - LastAmountChangedHistory
+   - LastCloseDateChangedHistory
+   - Manager
+   - OperatingHours
+   - Pricebook2
+   - Profile
+   - ReportsTo
+   - SyncedQuote
+   - UserRole
+
+--------------------------------------------------------------------------------
+SUMMARY:
+--------------------------------------------------------------------------------
+Existing objects: 5
+Referenced objects: 22
+Missing objects: 19
+  - Critical: 2
+  - Important: 0
+  - Optional: 17

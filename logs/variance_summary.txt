@@ -1,0 +1,130 @@
+================================================================================
+MQL VALIDATION - EXCEL vs BIGQUERY VARIANCE REPORT
+================================================================================
+
+EXCEL SOURCE LOCATION:
+  File: Steven - Copy of CY25 Acquisition Model.xlsx
+  Sheet: Leads
+  August 2025: Column AS (Row 6 header = 2025-08-01)
+  September 2025: Column AT (Row 6 header = 2025-09-01)
+
+================================================================================
+AUGUST 2025 - REGIONAL COMPARISON
+================================================================================
+
+Row | Region              | Excel | BigQuery | Variance | % Diff | Status
+----|---------------------|-------|----------|----------|--------|----------
+13  | APAC                |    55 |       63 |       +8 | +14.5% | ❌ MISS
+14  | EMEA                |    74 |       80 |       +6 |  +8.1% | ❌ MISS
+15  | USA                 |   195 |      222 |      +27 | +13.8% | ❌ MISS
+----|---------------------|-------|----------|----------|--------|----------
+16  | Total MQLs - Group  |   324 |      365 |      +41 | +12.7% | ❌ MISS
+
+================================================================================
+SEPTEMBER 2025 - REGIONAL COMPARISON
+================================================================================
+
+Row | Region              | Excel | BigQuery | Variance | % Diff | Status
+----|---------------------|-------|----------|----------|--------|----------
+13  | APAC                |    47 |       40 |       -7 | -14.9% | ❌ MISS
+14  | EMEA                |   186 |       79 |     -107 | -57.5% | ❌ MISS ⚠️
+15  | USA                 |   183 |      348 |     +165 | +90.2% | ❌ MISS ⚠️
+----|---------------------|-------|----------|----------|--------|----------
+16  | Total MQLs - Group  |   416 |      467 |      +51 | +12.3% | ❌ MISS
+
+⚠️  = LARGE VARIANCE (>50% difference)
+
+================================================================================
+AUGUST 2025 - SOURCE CHANNEL (Excel Values Only)
+================================================================================
+
+Row | Source              | Excel Value
+----|---------------------|------------
+19  | Paid Search         |   131
+20  | Direct              |   104
+21  | Organic Search      |    49
+22  | Referral            |    17
+23  | Social              |    14
+24  | Events              |     4
+----|---------------------|------------
+    | TOTAL (calculated)  |   319
+
+Note: Source total (319) ≠ Regional total (324) - difference of 5
+
+================================================================================
+SEPTEMBER 2025 - SOURCE CHANNEL (Excel Values Only)
+================================================================================
+
+Row | Source              | Excel Value
+----|---------------------|------------
+19  | Paid Search         |   111
+20  | Direct              |    99
+21  | Organic Search      |    49
+22  | Referral            |    21
+23  | Social              |     8
+24  | Events              |    11
+----|---------------------|------------
+    | TOTAL (calculated)  |   299
+
+Note: Source total (299) ≠ Regional total (416) - difference of 117 ⚠️
+
+================================================================================
+KEY FINDINGS
+================================================================================
+
+1. TOTALS DON'T RECONCILE IN EXCEL:
+   - August: Source total (319) vs Regional total (324) = -5 difference
+   - September: Source total (299) vs Regional total (416) = -117 difference
+   
+   This suggests Excel may have additional "Other" or unmapped sources not
+   shown in rows 19-24.
+
+2. BIGQUERY CONSISTENTLY HIGHER IN AUGUST:
+   - All regions show 8-27 more MQLs in BigQuery
+   - Variance: +12.7% overall
+   
+3. SEPTEMBER SHOWS MIXED RESULTS:
+   - EMEA: BigQuery has 107 FEWER (-57.5%)
+   - USA: BigQuery has 165 MORE (+90.2%)
+   - These opposing variances suggest region mapping issue
+
+4. CURRENT BIGQUERY LOGIC:
+   - Field: HS_Lifecycle_Stage__c = 'Marketing Qualified Lead'
+   - Date: Latest_Qualified_Date__c (truncated to month)
+   - Region Mapping:
+       APAC = ANZ, Asia
+       EMEA = Europe, MEA  
+       USA = North AMER, LATAM
+
+================================================================================
+RECOMMENDED NEXT STEPS
+================================================================================
+
+1. INVESTIGATE REGION MAPPING:
+   The large variance in September (EMEA -107, USA +165) suggests that
+   Internal_Region__c values might not map correctly to APAC/EMEA/USA.
+   
+   ACTION: Review sample leads from September to verify region classification.
+
+2. VERIFY DATE FIELD:
+   Test alternative date fields:
+   - CreatedDate
+   - Qualified_Date__c
+   - SystemModstamp
+   
+   ACTION: Run queries with each date field to find closest match.
+
+3. CHECK FOR ADDITIONAL FILTERS:
+   Excel source totals don't match regional totals, suggesting:
+   - Some leads may be excluded from regional breakdown
+   - Additional source channels not shown in rows 19-24
+   
+   ACTION: Identify what criteria Excel uses to include/exclude leads.
+
+4. INVESTIGATE SEPTEMBER EMEA DISCREPANCY:
+   Excel shows 186 EMEA MQLs but BigQuery only finds 79.
+   
+   ACTION: Pull sample of 10 lead IDs from Excel September EMEA data and
+   check their attributes in BigQuery.
+
+================================================================================

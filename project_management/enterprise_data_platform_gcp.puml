@@ -1,0 +1,134 @@
+@startuml GCP_Enterprise_Data_Platform
+skinparam backgroundColor white
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam ArrowColor #333333
+skinparam ArrowThickness 2
+skinparam DefaultFontSize 14
+skinparam PackageTitleFontSize 16
+skinparam nodesep 40
+skinparam ranksep 30
+left to right direction
+
+title Enterprise Data Platform on Google Cloud\nSingle region, multi-zone HA; VPC SC; Google-managed keys
+
+package "Sources" {
+  rectangle "SaaS / APIs" as src_apis
+  rectangle "RDBMS (OLTP)" as src_rdbms
+  rectangle "Files (PDFs, transcripts)" as src_files
+  src_apis -[hidden]-> src_rdbms
+  src_rdbms -[hidden]-> src_files
+}
+
+package "Ingestion and Eventing" {
+  rectangle "Workato to GCS" as workato
+  rectangle "Datastream (CDC)" as datastream
+  rectangle "Pub/Sub" as pubsub
+  rectangle "Document AI" as docai
+  workato -[hidden]-> datastream
+  datastream -[hidden]-> pubsub
+  pubsub -[hidden]-> docai
+}
+
+package "Processing" {
+  rectangle "Dataflow\n(Streaming, dual-sink)" as dataflow
+  rectangle "Dataproc Serverless\n(Spark batch/gaps)" as dataproc
+  rectangle "Cloud Composer\n(Orchestration)" as composer
+  dataflow -[hidden]-> dataproc
+  dataproc -[hidden]-> composer
+}
+
+package "Raw Storage and Governance" {
+  rectangle "Cloud Storage\n(Raw immutable, partitioned)" as gcs_raw
+  rectangle "Dataplex\n(Catalog, Zones, Policies)" as dataplex
+  rectangle "VPC Service Controls\n(Perimeter)" as vpcsc
+  gcs_raw -[hidden]-> dataplex
+  dataplex -[hidden]-> vpcsc
+}
+
+package "Warehouse / ELT" {
+  rectangle "BigQuery Bronze\n(landing, JSON/relaxed)" as bq_bronze
+  rectangle "dbt\n(ELT to Silver/Gold, tests)" as dbt
+  rectangle "BigQuery Silver\n(conformed)" as bq_silver
+  rectangle "BigQuery Gold\n(marts/semantic)" as bq_gold
+  bq_bronze -[hidden]-> dbt
+  dbt -[hidden]-> bq_silver
+  bq_silver -[hidden]-> bq_gold
+}
+
+package "Consumption and AI" {
+  rectangle "Looker\n(BI)" as looker
+  rectangle "Vertex AI\n(ML/GenAI)" as vertex
+  rectangle "Cloud Operations\n(Logging and Monitoring)" as ops
+  looker -[hidden]-> vertex
+  vertex -[hidden]-> ops
+}
+
+' Row alignment across lanes (hidden edges for layout only)
+src_apis -[hidden]-> pubsub
+src_rdbms -[hidden]-> datastream
+datastream -[hidden]-> pubsub
+src_files -[hidden]-> docai
+workato -[hidden]-> gcs_raw
+pubsub -[hidden]-> dataflow
+dataflow -[hidden]-> bq_bronze
+bq_bronze -[hidden]-> dbt
+dbt -[hidden]-> bq_silver
+bq_silver -[hidden]-> bq_gold
+bq_gold -[hidden]-> looker
+bq_silver -[hidden]-> vertex
+dataplex -[hidden]-> gcs_raw
+gcs_raw -[hidden]-> bq_bronze
+vpcsc -[hidden]-> gcs_raw
+vpcsc -[hidden]-> bq_bronze
+
+' Flows: Sources to Ingestion
+src_apis --> workato : API/SaaS data
+src_rdbms --> datastream : CDC
+src_files --> docai : OCR/Extraction
+
+' Ingestion to Event Bus and Processing
+datastream ..> pubsub : optional fan-out
+pubsub --> dataflow : events
+workato --> gcs_raw : raw payloads
+docai --> gcs_raw : structured JSON
+
+' Processing dual-sink
+dataflow --> gcs_raw : raw archive (dual-sink)
+dataflow --> bq_bronze : Storage Write API
+
+' Orchestration
+composer ..> dataflow : schedule/trigger
+composer ..> dataproc : batch jobs
+composer ..> dbt : ELT runs
+
+' ELT flow
+bq_bronze --> dbt
+dbt --> bq_silver
+bq_silver --> bq_gold
+bq_gold --> looker
+bq_silver ..> vertex : features/training
+
+' Governance and Security relationships
+dataplex ..> gcs_raw : catalog/policies
+dataplex ..> bq_bronze : catalog/policies
+vpcsc .. gcs_raw
+vpcsc .. bq_bronze
+
+' Observability
+ops ..> dataflow : lag, errors
+ops ..> pubsub : backlog
+ops ..> bq_bronze : load metrics
+
+legend left
+  Aligns to Google Cloud Architecture Fundamentals.
+  - Schema drift resilience: dual-sink to GCS raw + BigQuery Bronze
+  - Quarantine breaking fields; replay/backfill from raw on approval
+  - Single region, multi-zone HA (no active-active multi-region)
+  Reference: https://cloud.google.com/architecture/fundamentals
+endlegend
+
+@enduml
+
+

@@ -1,0 +1,4 @@
+/Users/kumarkothapalli/Development/roller_business_requirements/.venv/lib/python3.11/site-packages/openpyxl/packaging/relationship.py:118: UserWarning: xl/pivotCache/_rels/pivotCacheDefinition1.xml.rels contains invalid dependency definitions
+  warn(msg)
+/Users/kumarkothapalli/Development/roller_business_requirements/.venv/lib/python3.11/site-packages/openpyxl/packaging/relationship.py:118: UserWarning: xl/pivotCache/_rels/pivotCacheDefinition2.xml.rels contains invalid dependency definitions
+  warn(msg)
